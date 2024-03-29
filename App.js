@@ -5,14 +5,14 @@ import { romanize } from 'romans';
 import AppStyles from './styles.js'
 import * as Notifications from 'expo-notifications';
 import { RefreshControl, View, Text, Platform, ScrollView, TextInput, TouchableOpacity, Switch, Linking, Image } from 'react-native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Icon from 'react-native-vector-icons/MaterialIcons'
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold } from "@expo-google-fonts/poppins";
-import { createStackNavigator } from '@react-navigation/stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { parseTimeTable } from './utils/timetable.js'
 import { TimeTableBlock } from './components/timetable.js'
 import { scheduleWeekTimeTableNotification } from './utils/notifications.js'
@@ -311,27 +311,36 @@ function AppProfile({ navigation }) {
 
 function TimeTableAppMain({ route }) {
   return (
-    <BottomTab.Navigator screenOptions={({ route }) => ({
-      ...AppStyles.BottomBar,
-      tabBarIcon: ({ focused, color, size }) => {
-        let iconName;
-        if (route.name === 'TimeTable') {
-          iconName = focused ? 'calendar' : 'calendar-outline';
-        } else if (route.name === 'Classes') {
-          iconName = focused ? 'file-tray-full' : 'file-tray-full-outline';
-        } else if (route.name === 'Profile') {
-          iconName = focused ? 'person' : 'person-outline';
-        }
-      return <Ionicons name={iconName} size={22} color={color} />;
+    <BottomTab.Navigator
+      activeColor='#fff'
+      inactiveColor='#aaa'
+      activeIndicatorStyle={{
+        backgroundColor: '#213061',
+      }}
+      barStyle={{
+        height: 75,        
+        backgroundColor: '#11182f'
+      }}
+      screenOptions={({ route }) => ({
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+          if (route.name === 'TimeTable') {
+            iconName = focused ? 'calendar' : 'calendar-outline';
+          } else if (route.name === 'Classes') {
+            iconName = focused ? 'file-tray-full' : 'file-tray-full-outline';
+          } else if (route.name === 'Profile') {
+            iconName = focused ? 'person' : 'person-outline';
+          }
+        return <Ionicons name={iconName} size={22} color={color} />;
       }
     })}>
-      <BottomTab.Screen name={Classes.name} options={AppStyles.HeaderTitleForBottomBar}>
+      <BottomTab.Screen name={Classes.name}>
         {props => <Classes {...props} route={route} />}
       </BottomTab.Screen>
-      <BottomTab.Screen name={TimeTable.name} options={AppStyles.HeaderTitleForBottomBar}>
+      <BottomTab.Screen name={TimeTable.name}>
         {props => <TimeTable {...props} route={route} />}
       </BottomTab.Screen>
-      <BottomTab.Screen name={'Profile'} options={AppStyles.HeaderTitleForBottomBar}>
+      <BottomTab.Screen name={'Profile'}>
         {props => <AppProfile {...props} route={route} />}
       </BottomTab.Screen>
     </BottomTab.Navigator>
@@ -442,9 +451,9 @@ function TimeTableAppLanding({ navigation }) {
   );
 }
 
-const Stack = createStackNavigator();
-const BottomTab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
 const Tab = createMaterialTopTabNavigator();
+const BottomTab = createMaterialBottomTabNavigator();
 
 function App() {
   const [fontsLoaded] = useFonts({
@@ -468,19 +477,9 @@ function App() {
   return (
     <NavigationContainer>
       <StatusBar style="light" />
-      <Stack.Navigator initialRouteName='TimeTableAppLanding'>
-        <Stack.Screen name="TimeTableAppLanding" component={TimeTableAppLanding} options={{
-          headerTitle: 'TimeTable App',
-          headerStyle: {
-            backgroundColor: '#11182f',
-          },
-          headerTintColor: '#fff',
-          headerTitleStyle: {
-            fontSize: 22,
-            fontFamily: 'Poppins_600SemiBold',
-          },
-        }} />
-        <Stack.Screen name="TimeTableAppMain" component={TimeTableAppMain} options={{ headerShown: false }} />
+      <Stack.Navigator initialRouteName='TimeTableAppLanding' screenOptions={{ animation: 'slide_from_bottom' }}>
+        <Stack.Screen name="TimeTableAppLanding" component={TimeTableAppLanding} options={AppStyles.TopAppBar} />
+        <Stack.Screen name="TimeTableAppMain" component={TimeTableAppMain} options={AppStyles.TopAppBar} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -73,28 +73,16 @@ export default AppStyles = StyleSheet.create({
     fontSize: 15,
     fontFamily: 'Poppins_500Medium'
   },
-  BottomBar: {
-    tabBarActiveTintColor: '#95b4f0',
-    tabBarStyle: {
-      backgroundColor: '#11182f',
-      height: 56
-    },
-    tabBarIconStyle: {
-      marginTop: 4
-    },
-    tabBarLabelStyle: {
-      fontSize: 15,
-      paddingBottom: 6
-    },
-  },
-  HeaderTitleForBottomBar: {
-    headerTintColor: '#fff',
+  TopAppBar: {
+    headerTitle: 'TimeTable',
     headerStyle: {
       backgroundColor: '#11182f',
     },
+    headerTintColor: '#fff',
     headerTitleStyle: {
-      fontFamily: 'Poppins_500Medium',
-    }
+      fontSize: 22,
+      fontFamily: 'Poppins_500Medium'
+    },
   },
   DateTabBar: {
     tabBarLabelStyle: {

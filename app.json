@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "TimeTableApp",
+    "name": "TimeTable",
     "slug": "TimeTableApp",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -22,7 +22,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#080b16"
       },
-      "package": "com.yuv.the.dev.TimeTableApp"
+      "package": "com.yuv.the.dev.TimeTable"
     },
     "web": {
       "favicon": "./assets/favicon.png"
