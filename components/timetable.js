@@ -16,11 +16,11 @@ export function TimeTableBlock({ data, subjects, backgroundColor = ['#212b47', '
           }
           <View>
             <Text style={AppStyles.timetableTitle}>
-              {subjects[timetableData].title}
+              {subjects[timetableData]?.title}
             </Text>
             <View style={AppStyles.timeTableSplit}>
               <Text style={AppStyles.timeTableSplitContent}>
-                {subjects[timetableData].staff}
+                {subjects[timetableData]?.staff}
               </Text>
               <Text style={AppStyles.timeTableSplitContent}>
                 {timetableData}
@@ -31,7 +31,7 @@ export function TimeTableBlock({ data, subjects, backgroundColor = ['#212b47', '
                 {data.start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })} - {data.end.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
               </Text>
               <Text style={{ opacity: 0.7, ...AppStyles.timeTableSplitContent }}>
-                {subjects[timetableData].subject_code}
+                {subjects[timetableData]?.subject_code}
               </Text>
             </View>
           </View>
