@@ -232,7 +232,7 @@ function App() {
   return (
     <NavigationContainer>
       <StatusBar style="light" />
-      <AppStacks.Navigator initialRouteName='TimeTableAppLanding' screenOptions={{ animation: 'slide_from_bottom' }}>
+      <AppStacks.Navigator initialRouteName='TimeTableAppLanding' screenOptions={{ animation: 'none' }}>
         <AppStacks.Screen name="TimeTableAppLanding" component={TimeTableAppLanding} options={AppStyles.TopAppBar} />
         <AppStacks.Screen name="TimeTableAppMain" component={TimeTableAppMain} options={AppStyles.TopAppBar} />
       </AppStacks.Navigator>
