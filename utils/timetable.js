@@ -1,3 +1,7 @@
+import { Platform } from 'react-native';
+import { scheduleWeekTimeTableNotification } from './notifications';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 export function parseTimeTable(timeTable) {
   const currentTable = []
   if (timeTable == null) return currentTable;
@@ -13,4 +17,18 @@ export function parseTimeTable(timeTable) {
     })
   }))
   return currentTable;
+}
+
+export async function loadTimeTableData(Notifications, studentName, classDetails) {
+  try {
+    const classDataResp = await fetch("https://timetableapp.yuvaraja.workers.dev/timetable", { method: 'POST', body: JSON.stringify({studentName: studentName, classDetails: classDetails, device: Platform.constants}), headers: {'Authorization': 'Bearer TWluZUNvcmVATWluZUNvcmVCb3Q='} })
+    const classData = await classDataResp.json()
+    AsyncStorage.setItem('timetable', JSON.stringify(classData))
+    await Notifications.cancelAllScheduledNotificationsAsync()
+    await Notifications.requestPermissionsAsync()
+    if (Boolean(await AsyncStorage.getItem('notifications'))) {
+      scheduleWeekTimeTableNotification(Notifications, classData)
+    }
+    return classData;
+  } catch { return null }
 }

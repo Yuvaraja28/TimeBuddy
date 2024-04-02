@@ -5,7 +5,6 @@ export function sendWeekelyNotification(Notifications, timeTableDataObject, subj
       body: Array.isArray(timeTableDataObject) ? timeTableDataObject.map((timeTableString) => `${timeTableString} (${subjects[timeTableString].staff})`).join(' or\n') : `${timeTableDataObject} (${subjects[timeTableDataObject].staff})`,
       subtitle: amPmFormat,
       categoryIdentifier: 'collegeClass',
-      sticky: true,
     },
     trigger: {
       channelId: 'collegeClass',
